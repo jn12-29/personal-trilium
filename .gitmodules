@@ -1,0 +1,4 @@
+[submodule "upstream/Trilium"]
+	path = upstream/Trilium
+	url = https://github.com/TriliumNext/Trilium.git
+	shallow = true

@@ -2,7 +2,7 @@
 
 个人 Trilium 的部署与使用配置。服务端运行 [TriliumNext](https://github.com/TriliumNext/Trilium) 官方镜像，客户端使用 [oyasmi/trilium-cli](https://github.com/oyasmi/trilium-cli)，Codex 通过同一个 CLI 操作笔记。三个部分可独立安装。
 
-本机的上游源码位于 `upstream/Trilium/`，作为独立 Git 仓库供查阅。部署无需克隆源码。
+`upstream/Trilium/` 是可选的 Git submodule，固定到部署版本对应的提交。普通克隆和部署都无需下载上游源码。查阅源码时运行 `git submodule update --init --depth 1`。
 
 ## 这台 Mac
 
@@ -60,4 +60,4 @@ trilium backup "$name" &&
 
 将快照另存到其他设备。升级前可先用独立空卷验证恢复，运行 `COMPOSE_PROJECT_NAME=trilium-restore TRILIUM_PORT=18080 make start`，在本机 `http://127.0.0.1:18080/` 的初始化向导中选择从备份恢复。验证完运行 `COMPOSE_PROJECT_NAME=trilium-restore TRILIUM_PORT=18080 make stop`，恢复卷会保留。
 
-升级服务端时修改 `compose.yaml` 的镜像标签，运行 `make install-server && make start`。升级 CLI 时修改 `client/install` 的版本，重新运行 `make install-client`。两者都可用 `trilium info` 验证连接。
+升级服务端时修改 `compose.yaml` 的镜像标签，将 `upstream/Trilium` 切到同名标签并一起提交，再运行 `make install-server && make start`。升级 CLI 时修改 `client/install` 的版本，重新运行 `make install-client`。两者都可用 `trilium info` 验证连接。
