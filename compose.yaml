@@ -1,15 +1,13 @@
-name: personal-trilium
-
 services:
   trilium:
     image: ghcr.io/triliumnext/trilium:v0.108.1
     restart: unless-stopped
     ports:
-      - "127.0.0.1:${TRILIUM_PORT:-8080}:8080"
+      - "127.0.0.1:${TRILIUM_PORT:?Set TRILIUM_PORT in server.env}:8080"
     volumes:
       - trilium-data:/home/node/trilium-data
     environment:
-      TZ: UTC
+      TZ: ${TRILIUM_TZ:?Set TRILIUM_TZ in server.env}
 
 volumes:
   trilium-data:

@@ -1,4 +1,9 @@
 .env
+.env.*
+!.env.example
+*.env
+.envrc
+config.ini
 .DS_Store
 *.tnbackup
 *.db*

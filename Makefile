@@ -1,21 +1,23 @@
 .PHONY: status install-server start stop serve install-client configure-client install-skill
 
+COMPOSE := docker compose --env-file "$(HOME)/.config/personal-trilium/server.env"
+
 status:
-	docker compose ps
+	$(COMPOSE) ps
 	tailscale serve status
 
 install-server:
-	docker compose pull
+	$(COMPOSE) pull
 
 start:
-	docker compose up -d --wait
+	$(COMPOSE) up -d --wait
 
 stop:
-	docker compose stop
+	$(COMPOSE) stop
 
 # Enable persistence once, after completing the local setup wizard.
 serve:
-	@address=$$(docker compose port trilium 8080) && \
+	@address=$$($(COMPOSE) port trilium 8080) && \
 		tailscale serve --bg --tcp=$${address##*:} tcp://$$address
 
 install-client:
