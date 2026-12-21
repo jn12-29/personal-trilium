@@ -1,0 +1,14 @@
+name: personal-trilium
+
+services:
+  trilium:
+    image: ghcr.io/triliumnext/trilium:v0.108.1
+    ports:
+      - "127.0.0.1:${TRILIUM_PORT:-8080}:8080"
+    volumes:
+      - trilium-data:/home/node/trilium-data
+    environment:
+      TZ: UTC
+
+volumes:
+  trilium-data:

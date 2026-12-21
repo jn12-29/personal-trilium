@@ -1,0 +1,12 @@
+#!/bin/sh
+set -eu
+
+config="$HOME/.config/personal-trilium/client"
+if [ -f "$config" ]; then
+    {
+        IFS= read -r TRILIUM_URL
+        IFS= read -r TRILIUM_ETAPI_TOKEN
+    } < "$config"
+    export TRILIUM_URL TRILIUM_ETAPI_TOKEN
+fi
+exec "$HOME/.local/lib/personal-trilium/trilium" "$@"

@@ -1,0 +1,32 @@
+#!/bin/sh
+set -eu
+
+version=0.1.2
+base="https://github.com/oyasmi/trilium-cli/releases/download/v$version"
+case "$(uname -s)" in
+    Darwin) os=darwin ;;
+    Linux) os=linux ;;
+    *) echo "Use the upstream release for this OS." >&2; exit 1 ;;
+esac
+case "$(uname -m)" in
+    arm64|aarch64) arch=arm64 ;;
+    x86_64) arch=amd64 ;;
+    *) echo "Unsupported CPU architecture." >&2; exit 1 ;;
+esac
+
+archive="trilium_${version}_${os}_${arch}.tar.gz"
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+(
+    cd "$tmp"
+    for file in "$archive" checksums.txt; do
+        curl -fsSL --retry 3 --retry-all-errors "$base/$file" -o "$file"
+    done
+    grep -F "  $archive" checksums.txt | shasum -a 256 -c -
+)
+
+lib="$HOME/.local/lib/personal-trilium"
+bin="$HOME/.local/bin"
+mkdir -p "$lib" "$bin"
+tar -xzf "$tmp/$archive" -C "$lib" trilium skills/trilium LICENSE
+install -m 755 "$(dirname "$0")/trilium" "$bin/trilium"

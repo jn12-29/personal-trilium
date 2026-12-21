@@ -1,0 +1,18 @@
+#!/bin/bash
+set -eu
+
+IFS= read -r -p 'Trilium URL (e.g. http://127.0.0.1:8080): ' url
+IFS= read -rs -p 'ETAPI token: ' token
+printf '\n' >&2
+if [[ -z "$url" || -z "$token" ]]; then
+    echo "Both the URL and the token are required." >&2
+    exit 1
+fi
+
+url=${url%/}
+TRILIUM_URL="$url" TRILIUM_ETAPI_TOKEN="$token" "$HOME/.local/lib/personal-trilium/trilium" info
+
+umask 077
+dir="$HOME/.config/personal-trilium"
+mkdir -p "$dir"
+printf '%s\n%s\n' "$url" "$token" > "$dir/client"
