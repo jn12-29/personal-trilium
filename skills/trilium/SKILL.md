@@ -11,7 +11,8 @@ Run `trilium` directly. The launcher loads credentials. Use `trilium info` for c
 
 - Find candidates with `trilium search 'query' --json` (JSON Lines). Inspect structure with `trilium ls root -d 2`. Use IDs to disambiguate equal titles.
 - Inspect parents and type with `trilium get ID -m`, then read the stored text with `trilium get ID -c`. Calendar shortcuts such as `@today` can create missing notes even during lookups.
-- Use an explicit private parent for new notes. Without `-p`, the CLI may place them in today's journal. Use the journal when requested. Keep Markdown as source with `trilium create 'Title' -p PARENT_ID -f draft.md`. Rich text uses HTML.
+- Capture unfiled ideas in 收件箱 (`-p @inbox`). Use the relevant private project or learning page for known topics. Keep short steps in the page's checklist. Keep Markdown as source with `trilium create 'Title' -p PARENT_ID -f draft.md`. Rich text uses HTML.
+- 关注 and 日程 are saved searches. Apply `#focus` or `#startDate=YYYY-MM-DD` to the item in its own project. Preserve whether a date is a plan, deadline, reference or reminder. A calendar entry alone does not send notifications.
 
 ## Edits and sharing
 

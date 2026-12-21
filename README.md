@@ -11,9 +11,9 @@ make status    # Container health and Tailscale routes
 trilium info   # Client URL and authentication
 ```
 
-本机未入库的 `.env` 只有一行 `COMPOSE_PROJECT_NAME=workspace-trial`，用于沿用已有的 `workspace-trial_trilium-data` 卷。**在这台 Mac 上重新克隆仓库时，先恢复这一行。** 新机器默认使用独立的 `personal-trilium` 项目和空卷。两个实例不能同时写入同一卷。
+本机使用 Compose 项目 `personal-trilium` 和持久卷 `personal-trilium_trilium-data`，无需设置项目名。
 
-日常用 `make stop` 停止容器，`make start` 启动并等待健康检查。停止会保留数据卷和 Serve 规则。当前没有配置容器开机自启。
+日常用 `make stop` 停止容器，`make start` 启动并等待健康检查。停止会保留数据卷和 Serve 规则。Docker 引擎重启后，原先运行的容器会自动启动，手动停止的容器保持停止。
 
 ## 服务端
 
