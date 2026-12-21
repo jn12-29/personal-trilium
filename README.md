@@ -2,6 +2,8 @@
 
 个人 Trilium 的部署与使用配置。服务端运行 [TriliumNext](https://github.com/TriliumNext/Trilium) 官方镜像，客户端使用 [oyasmi/trilium-cli](https://github.com/oyasmi/trilium-cli)，Codex 通过同一个 CLI 操作笔记。三个部分可独立安装。
 
+本机的上游源码位于 `upstream/Trilium/`，作为独立 Git 仓库供查阅。部署无需克隆源码。
+
 ## 这台 Mac
 
 ```sh
