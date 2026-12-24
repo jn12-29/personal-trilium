@@ -10,7 +10,8 @@ This repository manages the official Trilium container, the upstream CLI and the
 
 ## Maintaining the skill
 
-- Put verified, reusable Trilium and CLI behavior in `skills/trilium/SKILL.md`. Keep local workflow choices in `skills/trilium/references/personal.md`. That file is public too. Keep sensitive details outside the repository.
+- Read the upstream manual and references from the installed CLI package. Keep only the entry point and verified additions in `skills/trilium/SKILL.md`.
+- Keep personal workflow choices in the Trilium note linked from `root` by `~personalConventions`. Keep personal setup and usage notes in the library. Document installation and recovery in the repository so they are available offline.
 - Separate mechanisms from preferences. Calendar date handling belongs in the skill. Which tasks deserve calendar entries belongs in the personal conventions.
 - Record durable guidance that changes future decisions. Update each rule in one place. Omit session history and one-off exceptions.
 

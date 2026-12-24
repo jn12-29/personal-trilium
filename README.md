@@ -1,14 +1,14 @@
 # personal-trilium
 
-个人事务、日程和知识笔记统一存放在 [Trilium](https://github.com/TriliumNext/Trilium)。这个仓库管理官方容器、[oyasmi/trilium-cli](https://github.com/oyasmi/trilium-cli) 和 [Codex Skill](skills/trilium/SKILL.md)。三者可独立安装。
+这个仓库管理 [Trilium](https://github.com/TriliumNext/Trilium) 官方容器、[oyasmi/trilium-cli](https://github.com/oyasmi/trilium-cli) 和 [Codex Skill](skills/trilium/SKILL.md)。服务端和客户端可分别安装。使用 Skill 前先安装客户端。
 
 ## 访问与使用
 
-本机访问 `http://127.0.0.1:<端口>/`，端口取自实际配置的 `TRILIUM_PORT`。启用 Tailscale Serve 后，在服务端运行 `tailscale ip -4` 查询地址，在同一 tailnet 内使用 `http://<服务器地址>:<端口>/` 访问。
-
-启用分享首页跳转后，未登录访问会进入 `/share/`，通过 `/login` 登录私库。**能访问此服务的设备都可以免登录查看分享树，包括子笔记、克隆和附件。**
+本机访问 `http://127.0.0.1:<端口>/`，端口取自 `TRILIUM_PORT`。已启用分享首页跳转时，通过 `/login` 登录私库。开放远程访问前，检查未登录用户能看到的分享内容。
 
 Agent 操作笔记时使用 `$trilium` 或直接阅读 [SKILL.md](skills/trilium/SKILL.md)。日常命令可在任意目录运行。
+
+个人规范和使用指南在 Trilium 中维护。Skill 通过根笔记的 `~personalConventions` 关系读取本库规范。
 
 ```sh
 trilium info
@@ -50,8 +50,7 @@ mkdir -p -m 700 "$HOME/.config/personal-trilium"
 | `TRILIUM_TZ` | 服务器时区，使用 IANA 时区名 |
 
 1. 运行 `make install-server && make start`，在本机打开 `http://127.0.0.1:<端口>/`。已有备份时选恢复。新建空库时设置密码。
-2. 新库中创建「公开知识库」，启用分享并添加 `#shareRoot`。在「设置 → 其他 → 分享」开启 `redirectBareDomain` 和 `showLoginInShareTheme`。在根节点下另建「收件箱」并添加 `#inbox`，通过「插入子笔记 → 集合 → 日历」创建「日程」。
-3. 如需远程访问，运行 `make serve`，在受信任设备上用未登录窗口验证首页和登录入口。
+2. 如需远程访问，运行 `make serve`，在受信任设备上用未登录窗口验证首页和登录入口。
 
 **新客户端**支持 macOS 和 Linux 的 ARM64、x86_64。需要 Make、Bash、curl、tar 和 shasum，确保 `~/.local/bin` 在 PATH 中。无需 Docker。
 
@@ -61,7 +60,9 @@ make configure-client
 make install-skill
 ```
 
-[安装器](client/install) 校验发行包，将二进制、许可和上游手册装入 `~/.local/lib/personal-trilium/`。[启动器](client/trilium) 只向 CLI 进程提供 `TRILIUM_URL` 和 `TRILIUM_ETAPI_TOKEN`。可选的 `make install-skill` 将仓库内 Skill 链接到 Codex 的 skills 目录，默认在 `~/.codex/skills/trilium`。移动仓库后重新运行此命令。
+[安装器](client/install) 校验发行包，将二进制、许可和上游手册装入 `~/.local/lib/personal-trilium/`。[启动器](client/trilium) 只向 CLI 进程提供 `TRILIUM_URL` 和 `TRILIUM_ETAPI_TOKEN`。
+
+可选的 `make install-skill` 将仓库内 Skill 链接到 Codex 的 skills 目录，默认在 `~/.codex/skills/trilium`。移动仓库后重新运行此命令。Skill 直接读取安装包内的 `skills/trilium/SKILL.md` 和 `references/`。手册缺失时运行 `make install-client`。
 
 ## 备份、恢复与升级
 
