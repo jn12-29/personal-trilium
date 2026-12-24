@@ -1,4 +1,4 @@
-.PHONY: status install-server start stop serve install-client configure-client install-skill
+.PHONY: status install-server start stop serve setup-client install-client configure-client install-skill
 
 COMPOSE := docker compose --env-file "$(HOME)/.config/personal-trilium/server.env"
 
@@ -19,6 +19,11 @@ stop:
 serve:
 	@address=$$($(COMPOSE) port trilium 8080) && \
 		tailscale serve --bg --tcp=$${address##*:} tcp://$$address
+
+setup-client: install-client install-skill
+	@./client/configure --reuse
+	@echo 'Trilium is connected. Start a new agent session to load the skill.'
+	@command -v trilium >/dev/null || echo 'Add $$HOME/.local/bin to the agent PATH.'
 
 install-client:
 	./client/install

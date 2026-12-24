@@ -1,6 +1,29 @@
 # personal-trilium
 
-这个仓库管理 [Trilium](https://github.com/TriliumNext/Trilium) 官方容器、[oyasmi/trilium-cli](https://github.com/oyasmi/trilium-cli) 和 [Codex Skill](skills/trilium/SKILL.md)。服务端和客户端可分别安装。使用 Skill 前先安装客户端。
+这个仓库管理 [Trilium](https://github.com/TriliumNext/Trilium) 官方容器、[oyasmi/trilium-cli](https://github.com/oyasmi/trilium-cli) 和 [Codex Skill](skills/trilium/SKILL.md)。多台设备可以通过 Tailscale 直接读写同一个 Trilium 实例。
+
+## 新设备一键接入
+
+可以直接把这句话发给新设备上的 Agent：
+
+> 按 https://github.com/jn12-29/personal-trilium 的 README 在本机安装并验证 Trilium 客户端和 Skill，缺少凭据时告诉我在终端运行哪条命令。
+
+在运行 Agent 的用户环境下操作。设备需能通过 Tailscale 访问服务器端口。安装器支持 macOS 和 Linux 的 ARM64、x86_64，需要 Git、Make、Bash、curl、tar 和 shasum，无需 Docker。
+
+首次安装在终端执行：
+
+```sh
+git clone --depth 1 https://github.com/jn12-29/personal-trilium.git && make -C personal-trilium setup-client
+```
+
+已有仓库时，在仓库内运行 `make setup-client`。它安装 CLI 和 Skill，优先验证已保存的连接。首次配置需要两项信息：
+
+- **Trilium URL**：在已通过 Tailscale 连接的设备上运行 `head -n 1 ~/.config/personal-trilium/client` 查看地址。使用 `http://<Tailscale-IP>:<端口>`，不要填新设备的回环地址。
+- **ETAPI Token**：在 Trilium「设置 → ETAPI」为该设备新建令牌，便于单独撤销。仅在受信任的设备上配置，令牌允许读写笔记。
+
+**Agent 自动配置**：在 Agent 的运行环境中预先注入 `TRILIUM_URL` 和 `TRILIUM_ETAPI_TOKEN`，运行 `make setup-client </dev/null` 即可无人值守安装。缺少凭据时，CLI 和 Skill 会保留，Agent 应给出在仓库中执行 `make configure-client` 的命令，让用户在本机终端补录。不要在聊天、命令参数或日志中暴露令牌。
+
+连接通过 `trilium info` 验证后才会写入 `~/.config/personal-trilium/client`。轮换令牌或更换服务器时运行 `make configure-client`。确保 Agent 的 `PATH` 包含 `~/.local/bin`，新开会话加载 Skill。可用 `trilium ls root -d 1` 测试读取。多个 Agent 同时工作时，避免并发修改同一篇笔记。
 
 ## 访问与使用
 
@@ -16,8 +39,6 @@ trilium ls root -d 2
 trilium ls _lbBookmarks
 trilium help search
 ```
-
-在 Trilium「设置 → ETAPI」创建令牌，运行 `make configure-client` 验证并保存。服务地址和令牌由客户端保存在本机。公开文档使用占位符，实际地址、设备名、密码、令牌和备份留在仓库外。
 
 ## 服务维护
 
@@ -52,17 +73,11 @@ mkdir -p -m 700 "$HOME/.config/personal-trilium"
 1. 运行 `make install-server && make start`，在本机打开 `http://127.0.0.1:<端口>/`。已有备份时选恢复。新建空库时设置密码。
 2. 如需远程访问，运行 `make serve`，在受信任设备上用未登录窗口验证首页和登录入口。
 
-**新客户端**支持 macOS 和 Linux 的 ARM64、x86_64。需要 Make、Bash、curl、tar 和 shasum，确保 `~/.local/bin` 在 PATH 中。无需 Docker。
-
-```sh
-make install-client
-make configure-client
-make install-skill
-```
+**客户端**的完整流程见[新设备一键接入](#新设备一键接入)。只需 CLI 时可分别运行 `make install-client` 和 `make configure-client`。
 
 [安装器](client/install) 校验发行包，将二进制、许可和上游手册装入 `~/.local/lib/personal-trilium/`。[启动器](client/trilium) 只向 CLI 进程提供 `TRILIUM_URL` 和 `TRILIUM_ETAPI_TOKEN`。
 
-可选的 `make install-skill` 将仓库内 Skill 链接到 Codex 的 skills 目录，默认在 `~/.codex/skills/trilium`。移动仓库后重新运行此命令。Skill 直接读取安装包内的 `skills/trilium/SKILL.md` 和 `references/`。手册缺失时运行 `make install-client`。
+`make install-skill` 将仓库内 Skill 链接到 Codex 的 skills 目录，默认在 `~/.codex/skills/trilium`。保留仓库目录，移动后重新运行此命令。其他支持 Skill 的 Agent 可在安装时指定目录，例如 `make setup-client SKILL_DIR="$HOME/.claude/skills"`。Skill 直接读取安装包内的 `skills/trilium/SKILL.md` 和 `references/`。手册缺失时运行 `make install-client`。
 
 ## 备份、恢复与升级
 

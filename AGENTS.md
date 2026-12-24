@@ -2,6 +2,8 @@
 
 This repository manages the official Trilium container, the upstream CLI and the Codex skill. Keep the deployment thin. Use native Trilium features for note organization. A repository edit does not authorize changes to the live library.
 
+For client setup on another device, follow [新设备一键接入](README.md#新设备一键接入). Run `make setup-client </dev/null` as the agent's OS user. If credentials are missing, give the user the local terminal command with the checkout path. Never request a token in chat.
+
 ## Public repository, private deployment
 
 - Treat all tracked files, examples and commit messages as public. Use synthetic values. Keep real endpoints, tailnet addresses, hostnames, credentials, private note content, note IDs and backups out of Git. Check the staged diff for these before committing.
