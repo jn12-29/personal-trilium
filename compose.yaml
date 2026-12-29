@@ -1,6 +1,6 @@
 services:
   trilium:
-    image: ghcr.io/triliumnext/trilium:v0.108.1
+    image: ghcr.io/triliumnext/trilium:v0.109.0
     restart: unless-stopped
     ports:
       - "127.0.0.1:${TRILIUM_PORT:?Set TRILIUM_PORT in server.env}:8080"
